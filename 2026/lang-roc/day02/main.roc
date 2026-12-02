@@ -5,17 +5,17 @@ import cli.Stderr
 import cli.File
 import cli.Path
 
-coreColors : List(U8)
-coreColors = ['r', 'o', 'y', 'g', 'b', 'v']
+core_colors : List(U8)
+core_colors = ['r', 'o', 'y', 'g', 'b', 'v']
 
-indexes : Dict(U8, U32)
-indexes =
-	coreColors
+color_indicies : Dict(U8, U32)
+color_indicies =
+	core_colors
 		|> List.fold((Dict.empty(), 0), |(d, i), c| (Dict.insert(d, c, i), i + 1))
-		|> tupleFirst
+		|> tuple_first
 
-tupleFirst : (a, b) -> a
-tupleFirst = (|(a, _)| a)
+tuple_first : (a, b) -> a
+tuple_first = (|(a, _)| a)
 
 main! = |args| {
 	match run!(args) {
@@ -52,7 +52,7 @@ run! = |args| {
 			if symbol == $cur {
 				$total = $total + 6
 			} else {
-				$total = match (Dict.get(indexes, $cur), Dict.get(indexes, symbol)) {
+				$total = match (Dict.get(color_indicies, $cur), Dict.get(color_indicies, symbol)) {
 					(Ok(ia), Ok(ic)) =>
 						if ia < ic {
 							($total + (ic - ia))
@@ -99,6 +99,7 @@ run! = |args| {
 					},
 			)
 			|> distance
+	dbg core_colors
 	Ok(($total, total2))
 }
 
@@ -112,7 +113,7 @@ distance = |instructions|
 					(total + 6, cur)
 				} else {
 					(
-						match (Dict.get(indexes, cur), Dict.get(indexes, symbol)) {
+						match (Dict.get(color_indicies, cur), Dict.get(color_indicies, symbol)) {
 							(Ok(ia), Ok(ic)) =>
 								(
 									if ia < ic {
@@ -127,4 +128,4 @@ distance = |instructions|
 					)
 				},
 		)
-		|> tupleFirst
+		|> tuple_first
