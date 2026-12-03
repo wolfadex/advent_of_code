@@ -4,7 +4,7 @@
 
 | Language                       | Days                                                                                         |
 | ------------------------------ | -------------------------------------------------------------------------------------------- |
-| [Haskell](./2026/lang-haskell) | [Day 1](./app/day01/Main.hs)                                                                 |
+| [Haskell](./2026/lang-haskell) | [Day 1](./app/day01/Main.hs), [Day 2](./app/day02/Main.hs)                                   |
 | [Uiua](./2026/lang-uiua)       | [Day 1](./2026/lang-uiua/day01/main.ua), [Day 2](./2026/lang-uiua/day02/main.ua)             |
 | [Factor](./2026/lang-factor)   | [Day 1](./2026/lang-factor/day01/main.factor), [Day 2](./2026/lang-factor/day02/main.factor) |
 | [Roc](./2026/lang-roc)         | [Day 1](./2026/lang-roc/day01/main.roc), [Day 2](./2026/lang-roc/day02/main.roc)             |
