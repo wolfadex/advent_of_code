@@ -99,7 +99,7 @@ run! = |args| {
 					},
 			)
 			|> distance
-	dbg core_colors
+
 	Ok(($total, total2))
 }
 
